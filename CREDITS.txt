@@ -1,0 +1,8 @@
+Unofficial design concept for Shearing's, Christchurch. Not their website.
+
+The pool, the water, the hole, the shell, the digger's arm, the swim ring and the towel were modelled for this page. The first screen is drawn live in the browser, the pictures you scroll through were rendered in Blender. They are illustrations, not photos or plans of the firm's jobs. No picture generators.
+
+Live water: three.js 0.187, MIT licence (https://threejs.org)
+Ground in the rendered pictures: scans from Poly Haven, CC0 (https://polyhaven.com): "Damp Sand", "Coast Sand 01", "Forest Ground 04"
+Driveway surfaces and the grass strip (art/): drawn for this page
+Font: Bricolage Grotesque, SIL Open Font License, via Google Fonts

@@ -1,0 +1,24 @@
+// The page round the pool: header, driveway area, the visitor's own outline on the form, the email draft.
+(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const head=q('.top'),solid=()=>head.classList.toggle('solid',scrollY>30);addEventListener('scroll',solid,{passive:true});solid();
+// which caption stands: n = picture of the film (0 first screen, 70, 120, 170, 220 the stops). scene.js calls it; before that it is worked out from the scroll, with the same table as src/player.js
+const root=document.documentElement,sec=q('.story'),li=qa('.caps li'),AT=[0,70,120,170,220];let seg=-1;
+window.stops=n=>{const s=n<=5?0:AT.findIndex((a,i)=>i&&Math.abs(a-n)<=5);q('.hero').classList.toggle('off',n>1.5);if(s!=seg){seg=s;li.forEach((e,k)=>e.classList.toggle('on',k==s-1));q('.caps').classList.toggle('up',s>0)}};
+const early=()=>{if(root.classList.contains('ready')||root.classList.contains('no3d'))return;const b=sec.getBoundingClientRect(),f=Math.min(1,Math.max(0,-b.top/Math.max(1,b.height-innerHeight)))*4.45,i=Math.min(3,Math.floor(f)),h=i?.3:.05,u=Math.min(1,Math.max(0,(f-i-h)/(1-h)));stops(AT[u>.5?i+1:i])};addEventListener('scroll',()=>{root.classList.contains('live')||root.classList.add('near');early()},{passive:true});early();   // near: the stops as pictures are fetched only when somebody scrolls before the film is there
+new IntersectionObserver(es=>es.forEach(e=>{const a=q(`.top nav a[href="#${e.target.id}"]`);a&&a.classList.toggle('here',e.isIntersecting)}),{rootMargin:'-45% 0px -50% 0px'}).observe(q('#pools'));
+// driveway: its lawn and gravel are fetched when it comes near
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.classList.add('seen');o.disconnect()}},{rootMargin:'900px'}).observe(q('.plan'));
+const F=[['Exposed aggregate','exposed'],['Plain concrete','plain'],['Textured concrete','textured'],['Coloured concrete','coloured'],['Stamped concrete','stamped'],['Asphalt','asphalt']],dl=q('#dl'),dw=q('#dw'),slab=q('#slab');let fin=F[0][0];
+F.forEach(([n,f],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n);b.title=n;b.setAttribute('aria-pressed',!i);b.style.backgroundImage=`url(art/s-${f}.webp)`;b.onclick=()=>{fin=n;q('#fn').textContent=n;qa('#fin button').forEach(o=>o.setAttribute('aria-pressed',o==b));slab.style.setProperty('--f',`url(art/f-${f}.webp)`)};q('#fin').append(b)});
+const metre=()=>{q('#dlo').textContent=dl.value+' m';q('#dwo').textContent=(+dw.value).toFixed(1)+' m';q('#dm').textContent=Math.round(dl.value*dw.value)+' m²';slab.style.setProperty('--l',innerWidth<=900?Math.min(36,dl.value):dl.value);slab.style.setProperty('--w',dw.value)};dl.oninput=dw.oninput=metre;metre();
+// the outline comes from the first screen; before that it is the one in the poster
+let P={name:'Free-form',area:34,length:10.2,width:4.8,pts:[],o:null};
+const mini=()=>{const o=P.o;if(!o)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const[x,y]of o){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}const k=Math.min(520/(b-a),300/(d-c)),X=x=>(320+(x-(a+b)/2)*k).toFixed(1),Y=y=>(196+(y-(c+d)/2)*k).toFixed(1),path='M'+o.map(p=>X(p[0])+' '+Y(p[1])).join('L')+'Z';
+ q('#mini').innerHTML=`<defs><pattern id="w" patternUnits="userSpaceOnUse" width="640" height="420"><image href="img/water-r5.webp?v=53" width="640" height="420" preserveAspectRatio="xMidYMid slice"/></pattern></defs><path d="${path}" fill="none" stroke="#EEF1EA" stroke-width="${(.72*k).toFixed(1)}" stroke-linejoin="round"/><path d="${path}" fill="url(#w)" stroke="#12302E" stroke-opacity=".45" stroke-width="1.5"/>`;q('#miniT').textContent=`${Math.round(P.area)} m², about ${P.length.toFixed(1)} by ${P.width.toFixed(1)} m`};
+addEventListener('pool',e=>{P=e.detail;mini()});
+// the enquiry becomes an email draft
+q('#form').onsubmit=e=>{e.preventDefault();const J=qa('input[name=job]:checked').map(i=>i.value),w=q('#where').value.trim(),t=['Hello,','','I’d like a site visit and a quote.'+(w?` The site is in ${w}.`:'')];
+ if(J.includes('pool')){t.push('',`Pool: ${P.name.toLowerCase()}, about ${P.length.toFixed(1)} by ${P.width.toFixed(1)} m, ${Math.round(P.area)} m² of water.`);if(P.pts.length)t.push(`Outline points in metres (${P.soft?'curved':'straight'} edges): ${P.pts.map(p=>p.map(v=>v.toFixed(1)).join(', ')).join(' / ')}`)}
+ if(J.includes('drive'))t.push('',`Driveway: ${fin.toLowerCase()}, about ${dl.value} by ${(+dw.value).toFixed(1)} m, ${Math.round(dl.value*dw.value)} m².`);if(J.includes('earth'))t.push('','Earthworks: (what needs moving?)');t.push('','My name:','My phone:','','Thank you');
+ location.href=`mailto:info@shearings.co.nz?subject=${encodeURIComponent('Site visit and quote')}&body=${encodeURIComponent(t.join('\n'))}`;q('#note').textContent='Your email app should be open with the message ready to check and send.'};
+})();
