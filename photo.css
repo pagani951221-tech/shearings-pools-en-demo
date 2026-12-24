@@ -1,0 +1,64 @@
+/* photo version, shared. --n = number of pictures less one; --bh = height of the panel at the bottom, 0px = words lie on the picture */
+.photo .pv{position:relative;overflow:clip;padding:0;margin:0;height:calc(100vh + var(--n)*64vh);height:calc(100svh + var(--n)*64svh);display:flex;flex-direction:column}
+/* 60px more than the screen: no gap when the phone hides its address bar; the margin keeps it in place at the last picture */
+.pw{position:sticky;top:0;flex:none;margin-bottom:-60px;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.photo .skip{position:absolute;left:-999px}.photo .skip:focus{left:8px;top:8px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.ps{position:absolute;inset:0;overflow:hidden;visibility:hidden;isolation:isolate;background:var(--w,#999)}.ps.on{visibility:visible}
+.ps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;color:transparent;-webkit-user-drag:none}
+.cut{pointer-events:none}
+/* words: place and size in cqw/cqh, the m ones for phones; --b counts from the visible lower edge */
+.pt{position:absolute;margin:0;color:var(--k,#fff);white-space:nowrap;left:var(--x,auto);right:var(--r,auto);top:var(--y,auto);bottom:calc(var(--b,auto) + 60px);font-size:var(--s)}.pt span{display:block}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}.fx .fxl{position:absolute;overflow:hidden;will-change:transform}.fx .fxh{position:absolute;inset:0;will-change:transform}
+.pb{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.py>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}.py>.on{opacity:1;visibility:visible;transition:opacity .45s .3s}
+.pn{display:flex}.pn button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* the strip that leads to the other version */
+.ver{display:flex;align-items:center;gap:2px;height:44px;border-radius:0;padding:0 var(--vg,20px);background:var(--vb,#fff);color:var(--vk,#222);font-size:15px;line-height:1}
+/* many sites hide their nav links on phones; this strip must stay */
+.photo nav.ver a{display:inline-flex}.ver span{margin-right:auto}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.ver a:last-child{margin-right:-10px}.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.ver a:hover{text-decoration:underline;text-underline-offset:7px}
+@media(max-aspect-ratio:1/1){.photo .pv{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.pt{left:var(--mx,auto);right:var(--mr,auto);top:var(--my,auto);bottom:calc(var(--mb,auto) + 60px);font-size:var(--ms)}}
+/* tablets held upright, and phones held sideways: the same words, smaller */
+@media(max-aspect-ratio:1/1) and (min-width:600px){.pt{font-size:calc(var(--ms)*.76)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.pt{font-size:calc(var(--s)*.68)}.ps:first-child .pt{top:max(var(--y),68px)}}
+/* picture 1 (.p1): the shop's name (.nm) stands behind the thing in front: photo, name, the cut-out {{C}}, and on top what the shop sells and where (.wh).
+   --by = the line the letters stand on, counted from the middle of the photo in photo heights, so it moves with the photo; --nh = height of the whole name in letter sizes; --ht = kept free at the top; --bl = where the font has its base line; --up = photo and words moved up;
+   --po = which part of the photo stays when the window is wide and low: .5 the middle, .2 more of the top, so that there is more wall for the name */
+.p1{--ih:max(100cqh,62.5cqw);--ht:80px;--up:0px;--po:.5;--ba:calc(50cqh + var(--by)*var(--ih) - var(--up) + (.5 - var(--po))*(var(--ih) - 100cqh));--fb:min(var(--s),(var(--ba) - var(--ht))/var(--nh))}
+.photo .p1>h1{position:static}.photo .pt.nm{z-index:0;line-height:.84;font-size:calc(var(--z,1)*var(--fb));top:calc(var(--ba) + (var(--dy,0) - var(--bl)*var(--z,1))*var(--fb));bottom:auto;left:var(--x,auto);right:var(--r,auto)}
+.photo .pt.wh{z-index:3;top:var(--wy,auto);bottom:var(--wb,auto);left:var(--x,auto);right:var(--r,auto);max-width:var(--ww,none);white-space:normal;text-wrap:balance;font-size:var(--ws);line-height:1.1;letter-spacing:-.015em}
+.wh small{display:block;margin-top:.45em;font-size:max(.5em,1.06rem);line-height:1.3;letter-spacing:0;font-weight:500}
+.p1 img{translate:0 calc(-1*var(--up));object-position:50% calc(var(--po)*100%)}.ps .cut img{z-index:2}
+/* the name is on the picture already, so the small one in the header waits for picture 2 */
+.photo header :is(.brand,.name,.name+small,.demo){transition:opacity .3s,visibility .3s}.photo:has(.pw>.p1.on) header :is(.brand,.name,.name+small,.demo){opacity:0;visibility:hidden}
+.pw>.p1 .nm{animation:rise 1.2s .15s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;translate:0 18%}}
+@media(max-aspect-ratio:1/1){.p1{--ih:max(100cqh,166.667cqw)}}
+@media(prefers-reduced-motion:reduce){.pw>.p1 .nm{animation:none}}
+
+/* ── Shearing’s: photos */
+body{--vb:#fff;--vk:var(--ink);--vg:var(--m)}
+.no3d .photo header{position:absolute;inset:44px 0 auto;background:none;box-shadow:none;color:var(--hk)}.photo .brand .uc{color:inherit}
+.photo .pv{--bh:84px;--u:28px}
+.pt{font-weight:800;letter-spacing:-.06em;line-height:.8}.ps .pt{z-index:1}
+/* the big words at the top, the small ones at the water line */
+.lo .pt:not(.s){left:3.2cqw;top:7cqh;bottom:auto}
+.pt.s{color:#fff;left:3.8cqw;bottom:calc(5.4cqh + 60px);width:min(30em,46cqw);white-space:normal;text-wrap:pretty;font-size:clamp(1.15rem,1.6cqw,1.75rem);font-weight:500;letter-spacing:-.005em;line-height:1.36}
+.lo::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sh,rgba(3,48,66,.74)),transparent 62%),linear-gradient(transparent 46%,rgba(3,48,66,.9) 92%);pointer-events:none}.lo:nth-child(5){--sh:rgba(222,248,243,.72)}
+.p1::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 54%,rgba(3,58,92,.8) 90%);pointer-events:none}
+/* the band of mosaic tiles that runs round a pool at the water line. Three rows; the buttons are larger tiles set into it, the one in use is gold */
+.line{position:absolute;inset:0;justify-content:center;align-items:center;gap:calc(var(--u)*1);overflow:hidden;background:
+ linear-gradient(#dfeeee,#dfeeee) 0 0/100% 3px no-repeat,
+ repeating-linear-gradient(90deg,#dfeeee 0 2px,transparent 2px var(--u)),repeating-linear-gradient(#dfeeee 0 2px,transparent 2px var(--u)),
+ linear-gradient(135deg,rgba(255,255,255,.34),transparent 60%) 0 0/var(--u) var(--u),
+ conic-gradient(from 0deg at 50% 50%,#1C7FA8 25%,#1595B4 0 50%,#0E6C98 0 75%,#2BA5BE 0) 0 0/calc(var(--u)*2) calc(var(--u)*2),#1C7FA8}
+.photo .line button{position:relative;width:calc(var(--u)*2 + 2px);height:calc(var(--u)*2 + 2px);background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 46%),#E9F6F5;box-shadow:0 0 0 2px #dfeeee,inset 0 0 0 1px rgba(14,80,104,.22);border-radius:1px;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.photo .line [aria-pressed=true]{background:linear-gradient(135deg,rgba(255,255,255,.7),transparent 48%),var(--gold);transform:scale(1.14);box-shadow:0 0 0 2px #fff,0 6px 14px rgba(3,48,66,.5)}
+@media(hover:hover){.photo .line button:not([aria-pressed=true]):hover{background-color:#FBE3B4}}
+.mine{align-content:start}
+@media(max-aspect-ratio:1/1){.lo .pt:not(.s){left:4cqw;top:8.4cqh}.pt.s{left:5cqw;right:5cqw;width:auto;bottom:calc(20px + 60px);font-size:1.17rem}.line{gap:calc(var(--u)*.72)}}@media(max-width:420px){.line{gap:9px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.photo .pv{--bh:56px;--u:28px}.photo .line button{width:46px;height:46px}.pt.s{font-size:1.06rem}.lo .pt:not(.s){top:56px!important}}
+/* picture 1: the name on the water, behind the ring */
+.p1{--bl:.75;--by:-.135;--s:22.4cqw;--nh:.74;--ht:84px;--po:.08}.photo .p1 .nm{letter-spacing:-.05em;--x:calc(50cqw - 2.07*var(--fb))}
+.wh{--x:3.6cqw;--wb:calc(104px + 4.4cqh);--ww:26cqw;--ws:clamp(1.7rem,2.9cqw,3.5rem);color:#fff;font-weight:700}.photo .wh small{font-weight:500;color:inherit}
+@media(max-aspect-ratio:1/1){.p1 picture:not(.cut) img{filter:brightness(.86) saturate(1.12)}.p1{--by:-.124;--s:22.2cqw;--po:.5}.wh{--x:5cqw;--wb:122px;--ww:88cqw;--ws:min(7.2cqw,3.1rem)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.wh{--wb:110px;--ww:25cqw;--ws:1.12rem}.photo .wh small{font-size:1rem}.lo::after{background:linear-gradient(var(--sh,rgba(3,48,66,.7)),transparent 60%),linear-gradient(transparent 12%,rgba(3,48,66,.86) 62%)}}
+@media(max-aspect-ratio:1/1) and (min-width:600px){.wh{--ws:2.5rem}}
