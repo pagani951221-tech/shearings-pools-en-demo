@@ -7,12 +7,13 @@ Ground in the rendered pictures: scans from Poly Haven, CC0 (https://polyhaven.c
 Driveway surfaces and the grass strip (art/): drawn for this page
 Font: Bricolage Grotesque, SIL Open Font License, via Google Fonts
 
-Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-25
-orange  / https://unsplash.com/photos/XQv7yUlxTuU
-ring    / https://unsplash.com/photos/SFY8JxwzQbs
-digger2 / https://unsplash.com/photos/m-HSQlTw2Og
-pink    / https://unsplash.com/photos/JNocaHOCRzk
-water   / https://unsplash.com/photos/9-OCsKoyQlk
-ladder  / https://unsplash.com/photos/396YH2K1IV4
-yellow  / https://unsplash.com/photos/ZmWLGkPe1Sg
-They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. digger2: the maker’s name on the arm painted out. No AI-generated images.
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-25 and 2026-12-28
+orange  /             https://unsplash.com/photos/XQv7yUlxTuU
+ring    /             https://unsplash.com/photos/SFY8JxwzQbs
+digger2 /             https://unsplash.com/photos/m-HSQlTw2Og
+pink    /             https://unsplash.com/photos/JNocaHOCRzk
+water   /             https://unsplash.com/photos/9-OCsKoyQlk
+ladder  /             https://unsplash.com/photos/396YH2K1IV4
+yellow  /             https://unsplash.com/photos/ZmWLGkPe1Sg
+swimmer / @neganova / https://unsplash.com/photos/83WntzhAhxw
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words or in the drawing one walks through. digger2: the maker’s name on the arm painted out. swimmer: turned on its side for wide windows, a few dark specks on the pool floor painted out. The garden one walks through and the four jobs cut open are our own drawings. No AI-generated images.

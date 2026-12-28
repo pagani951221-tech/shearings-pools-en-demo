@@ -34,6 +34,51 @@
 @media(max-aspect-ratio:1/1){.p1{--ih:max(100cqh,166.667cqw)}}
 @media(prefers-reduced-motion:reduce){.pw>.p1 .nm{animation:none}}
 
+/* three effects, only on pages with a wall (.wk) after the pictures. All of it follows the scroll with the browser's own scroll animations, so phones stay smooth.
+   No support for them, or reduced motion: the photo behind the wall is full-screen at once and the cards stand one after the other; nothing is lost.
+   1 the next section comes up over the last picture with a curved top   2 walk into the opening of a wall until the photo behind it fills the screen   3 cards that stack on each other
+   per site: --wall colour of the curve and of the wall's edge, --fl colour under the cards, --c/--w/--m card colour, words, mark, --cr corner */
+.photo .pv.up{height:calc(200vh + var(--n)*64vh);height:calc(200svh + var(--n)*64svh)}
+.wk,.sk{position:relative;z-index:6;background:var(--wall)}.photo .wk{padding:0}.sk{background:var(--fl)}
+.wk{margin-top:-100vh;margin-top:-100svh;view-timeline:--wk block}.sk{view-timeline:--sk block}
+.wka{position:absolute;left:-8%;right:-8%;bottom:calc(100% - 1px);height:34svh;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--wall);transform:scaleY(0);transform-origin:50% 100%;pointer-events:none}.sk .wka{height:13svh;background:var(--fl)}
+.photo:has(.wk){overflow-x:clip}
+/* 60px more than the screen, below it: no gap when the phone hides its address bar */
+.wkp{position:sticky;top:0;height:calc(100svh + 60px);overflow:clip;--bw:max(100vw,177.78svh);--ar:.5625;--cx:.5;--cy:.5}
+.wki{position:absolute;inset:-7%;transform-origin:calc(50% + (var(--ox) - var(--cx))*var(--bw)) calc(57svh + 4px + (var(--oy) - var(--cy))*var(--bw)*var(--ar))}.wki img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+/* the wall is one drawing with a hole in it: 1600 x 900 (.wkL), upright 780 x 1328 (.wkP) */
+.wkw{display:none;position:absolute;left:calc(50% - var(--bw)*var(--cx));top:calc(50svh - var(--bw)*var(--ar)*var(--cy));width:var(--bw);height:calc(var(--bw)*var(--ar));transform-origin:calc(var(--ox)*100%) calc(var(--oy)*100%)}
+.wkw svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}.wkw img{position:absolute;max-width:none;object-fit:cover}
+.wkc{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px 40px;padding:clamp(14px,3svh,28px) var(--vg) calc(60px + clamp(14px,3svh,28px));background:var(--vb);color:var(--vk)}.photo .wkc h2{margin:0;font-size:clamp(32px,4.4vw,70px);line-height:1.05;color:inherit;text-wrap:balance}.wkc a{flex:none}
+.sk{--t:max(76px,9svh);padding:clamp(36px,6vw,90px) 0 0;color:var(--vk)}.photo .sk>h2{margin:0;padding:0 var(--vg);font-size:clamp(34px,5.2vw,84px);line-height:1.02;color:inherit}
+.sk ol{list-style:none;margin:0;padding:var(--t) var(--vg) 40px;view-timeline:--so block}
+.sk li{position:sticky;top:calc(var(--t) + var(--i)*10px);height:calc(100svh - var(--t) - 70px);margin:0;padding:0}.sk li+li{margin-top:28px}
+.skc{position:relative;height:100%;display:grid;grid-template:minmax(0,1fr)/5fr 7fr;overflow:hidden;border-radius:var(--cr,0px);background:var(--c);color:var(--w,var(--vk));transform-origin:50% 0}
+.skc picture{display:block;position:relative;min-width:0;min-height:0}.skc picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.skc>div{position:relative;display:flex;flex-direction:column;padding:clamp(18px,3vw,48px)}
+.skc{--fs:clamp(44px,6.4vw,108px)}.skc i{display:block;font-style:normal;font-size:var(--fs);line-height:1;color:var(--m,var(--vk))}.skc i svg{display:block;height:1em;width:auto}.photo .skc h3{margin:auto 0 0;font-size:var(--fs);line-height:1;color:inherit}.photo .skc p{margin:16px 0 0;font-size:clamp(1.13rem,1.5vw,1.45rem);line-height:1.5;max-width:23em;color:inherit;text-wrap:pretty}
+.skc::after{content:"";position:absolute;inset:0;background:#101412;opacity:0;pointer-events:none}
+@media(max-aspect-ratio:1/1){
+  .photo .pv.up{height:calc(200vh + var(--n)*70vh);height:calc(200svh + var(--n)*70svh)}.wka{height:22svh}.sk .wka{height:9svh}
+  .wkp{--bw:max(100vw,58.74svh);--ar:1.70257}
+  .wkc{display:block}.wkc a{margin-top:12px}.photo .wkc h2{font-size:clamp(30px,8.6vw,62px)}
+  .sk ol{padding-inline:14px}.skc{display:flex;flex-direction:column-reverse}.skc picture{flex:1}
+  .skc>div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;padding:16px 20px 22px}.skc{--fs:clamp(36px,10.4vw,76px)}.photo .skc h3{margin:0}.photo .skc p{grid-column:1/3;margin-top:8px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.skc{--fs:40px}.skc>div{display:grid;grid-template-columns:auto 1fr;align-content:end;align-items:center;gap:0 14px}.photo .skc h3{margin:0}.photo .skc p{grid-column:1/3;font-size:1rem;line-height:1.4;margin-top:6px}.photo .wkc h2{font-size:28px}}
+@supports(animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+  .wka{animation:wkarc linear both;animation-timeline:--wk;animation-range:entry 0% entry 100%}.sk .wka{animation-timeline:--sk}
+  .wk{--a:0%;--b:74%;--c1:68%;--c2:86%;height:250svh}.wkL{display:block}
+  .wkw{animation:wkwalk cubic-bezier(.5,.06,.85,.62) both,wkgone linear both;animation-timeline:--wk;animation-range:contain var(--a) contain var(--b)}
+  .wki{animation:wkroom var(--re,cubic-bezier(.4,.1,.8,.8)) both;animation-timeline:--wk;animation-range:contain var(--a) contain var(--b)}
+  .wkc{animation:wkcap linear both;animation-timeline:--wk;animation-range:contain var(--c1) contain var(--c2)}
+  .skc,.skc::after{animation:skback linear both;animation-timeline:--so;animation-range:contain calc(var(--i)*33.3% + 4%) contain calc(var(--i)*33.3% + 33%)}.skc::after{animation-name:skdim}.sk li:last-child>.skc,.sk li:last-child>.skc::after{animation:none}}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){.wk{height:230svh}.wkL{display:none}.wkP{display:block}}}
+@keyframes wkarc{0%{transform:scaleY(0)}38%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes wkwalk{to{transform:scale(var(--kk))}}@keyframes wkroom{from{transform:scale(var(--rs,.88))}}@keyframes wkgone{to{visibility:hidden}}
+@keyframes wkcap{from{transform:translateY(101%);visibility:hidden}to{transform:none;visibility:visible}}
+@keyframes skback{to{transform:scale(.94)}}@keyframes skdim{to{opacity:.3}}
+.wk{--ox:0.4825;--oy:0.6133;--kk:4.16;--rs:0.75;--re:cubic-bezier(.2,.3,.45,1)}@media(max-aspect-ratio:1/1){.wk{--ox:0.4128;--oy:0.5301;--kk:4.08;--rs:0.75;--re:cubic-bezier(.2,.3,.45,1)}}
+
 /* ── Shearing’s: photos */
 body{--vb:#fff;--vk:var(--ink);--vg:var(--m)}
 .no3d .photo header{position:absolute;inset:44px 0 auto;background:none;box-shadow:none;color:var(--hk)}.photo .brand .uc{color:inherit}
@@ -62,3 +107,19 @@ body{--vb:#fff;--vk:var(--ink);--vg:var(--m)}
 @media(max-aspect-ratio:1/1){.p1 picture:not(.cut) img{filter:brightness(.86) saturate(1.12)}.p1{--by:-.124;--s:22.2cqw;--po:.5}.wh{--x:5cqw;--wb:122px;--ww:88cqw;--ws:min(7.2cqw,3.1rem)}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){.wh{--wb:110px;--ww:25cqw;--ws:1.12rem}.photo .wh small{font-size:1rem}.lo::after{background:linear-gradient(var(--sh,rgba(3,48,66,.7)),transparent 60%),linear-gradient(transparent 12%,rgba(3,48,66,.86) 62%)}}
 @media(max-aspect-ratio:1/1) and (min-width:600px){.wh{--ws:2.5rem}}
+/* the wall and the cards: every card is a piece of the pool's edge, a row of coping stones with the tile band of the water line under it. Stacked, the stones add up to courses of paving. The floor is shallow water */
+.photo{--wall:#DAD5C8;--fl:#B4D3D1;--wa:#1C93A8}.photo .sk{padding:clamp(36px,6vw,90px) 0 0;background:linear-gradient(var(--fl),rgba(180,211,209,0) 420px),url(ph/netcut-128.webp) 50% 0/460px,var(--fl)}
+.photo .wkc h2,.photo .sk h2,.photo .sk h3{font-weight:700;letter-spacing:-.036em}
+.photo .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 1.2em;border-radius:4px;background:var(--ink);color:#F2F6F0;font-weight:600;font-size:18px;text-decoration:none}@media(hover:hover){.photo .btn:hover{background:#1d4a46}}
+.skc{--c:#EDF1EA;--m:var(--ink);--e:34px;--cr:2px 2px 4px 4px;--fs:clamp(42px,4.9vw,88px);padding-top:var(--e);grid-template-columns:37fr 63fr;box-shadow:0 14px 30px -10px rgba(10,58,66,.35)}
+.skc::before{content:"";position:absolute;inset:0 0 auto;height:var(--e);background:
+ linear-gradient(rgba(255,255,255,.75) 1px,transparent 1px 11px,rgba(60,52,38,.55) 11px 12px,rgba(4,48,60,.5) 12px 14px,transparent 14px),
+ linear-gradient(90deg,#8d8675 2px,transparent 0) calc(var(--i)*-47px + 60px) 0/124px 12px repeat-x,linear-gradient(#E8E3D7,#E8E3D7) 0 0/100% 12px no-repeat,
+ linear-gradient(90deg,#d5e6e6 1.5px,transparent 0) 0 12px/11px 22px repeat-x,linear-gradient(#d5e6e6,#d5e6e6) 0 22px/100% 1.5px no-repeat,linear-gradient(#d5e6e6,#d5e6e6) 0 32.5px/100% 1.5px no-repeat,
+ linear-gradient(90deg,#1B7E9C 22px,#0F5F80 0 33px,#2A9DB4 0 55px,#167391 0 66px,#64BFC8 0 77px,#1B7E9C 0) calc(var(--i)*-33px) 12px/99px 10px repeat-x,
+ linear-gradient(90deg,#167391 11px,#2A9DB4 0 33px,#0F5F80 0 44px,#1B7E9C 0 77px,#0F5F80 0) calc(var(--i)*-22px) 22px/88px 11px repeat-x}
+.skc picture{grid-area:1/1/2/3;justify-self:end;width:min(80%,(100svh - var(--t) - 70px)*1.46);margin-right:-6%}.skc picture img{inset:50% auto auto 0;height:auto;aspect-ratio:1285/862;object-position:0 0;transform:translateY(-55%)}
+.skc>div{grid-area:1/1/2/2;z-index:1;padding-right:0}.skc i svg{height:.9em;overflow:visible}.photo .skc h3{line-height:.98;text-wrap:balance}.photo .skc p{max-width:20em}
+.sk li:nth-child(2) .skc{--c:#E3EAE6}.sk li:nth-child(3) .skc{--c:#EEEDE4}.sk li:nth-child(4) .skc{--c:#E4EBDD}
+@media(max-aspect-ratio:1/1){.skc{--fs:clamp(36px,10.6vw,76px)}.skc picture{width:auto;margin:0}.skc picture img{aspect-ratio:1;transform:translateY(-50%)}.skc>div{display:block;position:static;padding-right:20px}.skc i{position:absolute;top:calc(var(--e) + 16px);right:20px;font-size:min(.8*var(--fs),44px)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.skc{--fs:30px;grid-template-columns:52fr 48fr}.skc>div{display:block;align-self:end;padding:0 0 14px 22px}.skc i{display:none}.skc picture{width:min(56%,(100svh - var(--t) - 70px)*1.44);margin-right:-2%}}
